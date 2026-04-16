@@ -1,0 +1,61 @@
+/* ANTIGRAVITY 3.1 PRO - COMMAND CENTER SYSTEM */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap');
+
+:root {
+    --electric: #0052FF;
+    --navy: #0A192F;
+    --white: #FFFFFF;
+    --glass: rgba(255, 255, 255, 0.9);
+    --shadow: 0 30px 60px rgba(0, 82, 255, 0.12);
+}
+
+body {
+    margin: 0; height: 100vh; overflow: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #F4F7FF;
+    display: flex; flex-direction: column;
+}
+
+/* TOP HUD */
+.hud-top {
+    padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;
+    background: white; border-bottom: 1px solid rgba(0, 82, 255, 0.1);
+}
+.brand { font-weight: 800; font-size: 0.9rem; letter-spacing: 1px; }
+.system-status { font-size: 0.7rem; font-weight: 800; color: #10b981; display: flex; align-items: center; gap: 5px; }
+.ping-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite; }
+
+/* MAIN DECK */
+.deck {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 20px; perspective: 1000px;
+}
+
+/* BENTO CARD ANIMATION */
+.bento-page {
+    width: 100%; max-width: 900px; height: 100%; max-height: 600px;
+    background: var(--glass); backdrop-filter: blur(30px);
+    border-radius: 40px; padding: 40px; border: 1px solid var(--white);
+    box-shadow: var(--shadow);
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; gap: 20px;
+    animation: zoomIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes zoomIn { from { opacity:0; transform: scale(0.95); } to { opacity:1; transform: scale(1); } }
+
+/* BUTTONS */
+.commander-nav { padding: 20px 30px 40px; }
+.nav-track {
+    background: var(--navy); padding: 10px; border-radius: 30px;
+    display: flex; justify-content: space-around;
+}
+.nav-unit {
+    background: transparent; border: none; color: rgba(255,255,255,0.4);
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    transition: 0.3s; width: 20%; padding: 10px; border-radius: 20px;
+}
+.nav-unit.active { background: var(--electric); color: white; transform: translateY(-5px); }
+.ico { font-size: 1.4rem; margin-bottom: 4px; }
+.nav-unit span { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }

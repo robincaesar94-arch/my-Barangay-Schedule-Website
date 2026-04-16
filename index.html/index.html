@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAN PEDRO | Digital Core</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="command-center">
+
+    <div class="hud-top">
+        <div class="logo-group">
+            <div class="brgy-seal"></div>
+            <div class="brand">LAMBAYUNG <span class="v-tag"></span></div>
+        </div>
+        <div class="system-status">
+            <span class="ping-dot"></span> HALL CONNECTED
+        </div>
+    </div>
+
+    <main id="active-deck" class="deck">
+        </main>
+
+    <nav class="commander-nav">
+        <div class="nav-track">
+            <button onclick="nav('home')" id="btn-home" class="nav-unit active">
+                <i class="ico">🏠</i><span>Home</span>
+            </button>
+            <button onclick="nav('schedules')" id="btn-schedules" class="nav-unit">
+                <i class="ico">📅</i><span>Schedule</span>
+            </button>
+            <button onclick="nav('services')" id="btn-services" class="nav-unit">
+                <i class="ico">📄</i><span>Services</span>
+            </button>
+            <button onclick="nav('directory')" id="btn-directory" class="nav-unit">
+                <i class="ico">📞</i><span>Contact</span>
+            </button>
+        </div>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
